@@ -1,5 +1,3 @@
-# Text Simplification Knowledge Agent
-
 ## Предметная область
 
 Автоматическое упрощение (адаптация) текстов (Automatic Text Simplification).
