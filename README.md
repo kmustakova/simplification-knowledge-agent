@@ -1,7 +1,5 @@
 # Text Simplification Knowledge Agent
 
-Учебный проект по курсу [«От интеллектуального поиска и баз знаний к интеллектуальным агентам»](https://github.com/iroli/IntelligentSearch2IntelligentAgents).
-
 ## Предметная область
 
 Автоматическое упрощение (адаптация) текстов (Automatic Text Simplification).
