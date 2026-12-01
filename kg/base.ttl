@@ -1,0 +1,265 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ts: <https://example.org/text-simplification#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ts:Finding a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ts:dependsOn ;
+            owl:someValuesFrom ts:Statement ],
+        ts:Statement .
+
+ts:P01 a ts:Publication ;
+    rdfs:label "MUSST: A Multilingual Syntactic Simplification Tool" ;
+    ts:describes ts:m_musST ;
+    ts:url "https://aclanthology.org/I17-3007/"^^xsd:anyURI ;
+    ts:year 2017 .
+
+ts:P02 a ts:Publication ;
+    rdfs:label "Controllable Sentence Simplification" ;
+    ts:describes ts:m_access ;
+    ts:url "https://aclanthology.org/2020.lrec-1.577/"^^xsd:anyURI ;
+    ts:year 2020 .
+
+ts:P03 a ts:Publication ;
+    rdfs:label "MUSS: Multilingual Unsupervised Sentence Simplification by Mining Paraphrases" ;
+    ts:describes ts:m_muss ;
+    ts:url "https://aclanthology.org/2022.lrec-1.176/"^^xsd:anyURI ;
+    ts:year 2022 .
+
+ts:P04 a ts:Publication ;
+    rdfs:label "Revisiting non-English Text Simplification: A Unified Multilingual Benchmark" ;
+    ts:describes ts:m_multisim ;
+    ts:url "https://aclanthology.org/2023.acl-long.269/"^^xsd:anyURI ;
+    ts:year 2023 .
+
+ts:P05 a ts:Publication ;
+    rdfs:label "Automatic Text Simplification of Russian Texts Using Control Tokens" ;
+    ts:describes ts:m_russian ;
+    ts:url "https://aclanthology.org/2023.bsnlp-1.9/"^^xsd:anyURI ;
+    ts:year 2023 .
+
+ts:P06 a ts:Publication ;
+    rdfs:label "Sentence Simplification with Deep Reinforcement Learning" ;
+    ts:describes ts:m_dress ;
+    ts:url "https://aclanthology.org/D17-1062/"^^xsd:anyURI ;
+    ts:year 2017 .
+
+ts:P07 a ts:Publication ;
+    rdfs:label "Controllable Text Simplification with Deep Reinforcement Learning" ;
+    ts:describes ts:m_yanamoto_rl ;
+    ts:url "https://aclanthology.org/2022.aacl-short.49/"^^xsd:anyURI ;
+    ts:year 2022 .
+
+ts:P08 a ts:Publication ;
+    rdfs:label "Aligning Sentence Simplification with ESL Learner’s Proficiency for Language Acquisition" ;
+    ts:describes ts:m_li_ppo ;
+    ts:url "https://aclanthology.org/2025.naacl-long.21/"^^xsd:anyURI ;
+    ts:year 2025 .
+
+ts:P09 a ts:Publication ;
+    rdfs:label "CEFR-Oriented Russian Text Simplification Using Reinforcement Learning" ;
+    ts:describes ts:m_russian_dpo ;
+    ts:url "https://doi.org/10.1007/978-3-032-41546-2_4"^^xsd:anyURI ;
+    ts:year 2026 .
+
+ts:algorithm a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:approach a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:control a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:describes a owl:ObjectProperty ;
+    rdfs:domain ts:Publication ;
+    rdfs:range ts:Method .
+
+ts:language a owl:DatatypeProperty ;
+    rdfs:domain ts:Entity ;
+    rdfs:range xsd:string .
+
+ts:mode a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:sourceLocator a owl:DatatypeProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range xsd:string .
+
+ts:statementText a owl:DatatypeProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range xsd:string .
+
+ts:url a owl:DatatypeProperty ;
+    rdfs:domain ts:Publication ;
+    rdfs:range xsd:anyURI .
+
+ts:usesDataset a owl:ObjectProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range ts:Dataset .
+
+ts:year a owl:DatatypeProperty ;
+    rdfs:domain ts:Publication ;
+    rdfs:range xsd:integer .
+
+ts:d_cefr_sp a ts:Dataset ;
+    rdfs:label "CEFR-SP (public subset used by Li et al.)" ;
+    ts:language "en" .
+
+ts:d_evp a ts:Dataset ;
+    rdfs:label "English Vocabulary Profile (EVP)" ;
+    ts:language "en" .
+
+ts:d_multisim a ts:Dataset ;
+    rdfs:label "MultiSim" .
+
+ts:d_paraphrases a ts:Dataset ;
+    rdfs:label "MUSS mined paraphrases" .
+
+ts:d_ru_cefr_short a ts:Dataset ;
+    rdfs:label "RU-CEFR-Short" ;
+    ts:language "ru" .
+
+ts:d_ru_elo a ts:Dataset ;
+    rdfs:label "Russian L2 text complexity dataset with Elo-based ratings" ;
+    ts:language "ru" .
+
+ts:d_ruadapt a ts:Dataset ;
+    rdfs:label "RuAdapt" ;
+    ts:language "ru" .
+
+ts:d_rufola a ts:Dataset ;
+    rdfs:label "RuFoLa" ;
+    ts:language "ru" .
+
+ts:d_taiga_readability a ts:Dataset ;
+    rdfs:label "Taiga readability subcorpus (N+1 science texts)" ;
+    ts:language "ru" .
+
+ts:d_turkcorpus a ts:Dataset ;
+    rdfs:label "TurkCorpus test set" ;
+    ts:language "en" .
+
+ts:d_wiki a ts:Dataset ;
+    rdfs:label "WikiLarge" ;
+    ts:language "en" .
+
+ts:dependsOn a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range ts:Statement .
+
+ts:m_access a ts:Method ;
+    rdfs:label "ACCESS" ;
+    ts:approach "Seq2Seq" ;
+    ts:control "Length",
+        "Lexical complexity",
+        "Paraphrasing",
+        "Syntactic complexity" ;
+    ts:language "en" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_wiki .
+
+ts:m_dress a ts:Method ;
+    rdfs:label "DRESS" ;
+    ts:algorithm "REINFORCE" ;
+    ts:approach "RL" ;
+    ts:language "en" ;
+    ts:mode "General" .
+
+ts:m_li_ppo a ts:Method ;
+    rdfs:label "Li et al.: PPO" ;
+    ts:algorithm "PPO" ;
+    ts:approach "RL" ;
+    ts:control "CEFR",
+        "Lexical complexity" ;
+    ts:language "en" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_cefr_sp,
+        ts:d_evp,
+        ts:d_turkcorpus .
+
+ts:m_multisim a ts:Method ;
+    rdfs:label "MultiSim multilingual training" ;
+    ts:approach "Multilingual training" ;
+    ts:usesDataset ts:d_multisim .
+
+ts:m_musST a ts:Method ;
+    rdfs:label "MUSST" ;
+    ts:approach "Rule-based" ;
+    ts:language "en",
+        "es",
+        "it" ;
+    ts:mode "General" .
+
+ts:m_muss a ts:Method ;
+    rdfs:label "MUSS" ;
+    ts:approach "Unsupervised" ;
+    ts:control "Length",
+        "Lexical complexity" ;
+    ts:language "en",
+        "es",
+        "fr" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_paraphrases .
+
+ts:m_russian a ts:Method ;
+    rdfs:label "Dmitrieva: control tokens" ;
+    ts:approach "Control tokens" ;
+    ts:control "CEFR",
+        "Length",
+        "Paraphrasing",
+        "Syntactic complexity" ;
+    ts:language "ru" ;
+    ts:mode "Controlled" .
+
+ts:m_russian_dpo a ts:Method ;
+    rdfs:label "Mustakova & Sorokin: DPO" ;
+    ts:algorithm "DPO" ;
+    ts:approach "RL" ;
+    ts:control "CEFR" ;
+    ts:language "ru" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_ru_cefr_short,
+        ts:d_ru_elo,
+        ts:d_ruadapt,
+        ts:d_rufola,
+        ts:d_taiga_readability .
+
+ts:m_yanamoto_rl a ts:Method ;
+    rdfs:label "Yanamoto: deep RL" ;
+    ts:approach "RL" ;
+    ts:control "Target difficulty" ;
+    ts:language "en" ;
+    ts:mode "Controlled" .
+
+ts:sourcePublication a owl:ObjectProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range ts:Publication .
+
+ts:Entity a owl:Class .
+
+ts:Statement a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ts:sourcePublication ;
+            owl:someValuesFrom ts:Publication ],
+        ts:Entity .
+
+ts:Dataset a owl:Class ;
+    rdfs:subClassOf ts:Entity .
+
+ts:Publication a owl:Class ;
+    rdfs:subClassOf ts:Entity .
+
+ts:Method a owl:Class ;
+    rdfs:subClassOf ts:Entity .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ts:Publication ts:Method ts:Dataset ts:Statement ) .
+

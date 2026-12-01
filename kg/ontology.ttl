@@ -1,0 +1,484 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ts: <https://example.org/text-simplification#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ts:F003 a ts:Finding ;
+    rdfs:label "MUSST: оценка"@ru ;
+    ts:dependsOn ts:F001,
+        ts:F002 ;
+    ts:sourceLocator "P01; https://aclanthology.org/I17-3007/" ;
+    ts:sourcePublication ts:P01 ;
+    ts:statementText "На административных текстах доля корректных упрощений среди изменённых случаев составила 76% для английского, 71% для испанского и 38% для итальянского; итальянский компонент ещё разрабатывался." .
+
+ts:F006 a ts:Finding ;
+    rdfs:label "ACCESS: SARI"@ru ;
+    ts:dependsOn ts:F004,
+        ts:F005 ;
+    ts:sourceLocator "P02; https://aclanthology.org/2020.lrec-1.577/" ;
+    ts:sourcePublication ts:P02 ;
+    ts:statementText "Для ACCESS на тестовой выборке WikiLarge авторы сообщают SARI 41.87; результат относится к этому эксперименту." .
+
+ts:F008 a ts:Statement ;
+    rdfs:label "Парафразы MUSS"@ru ;
+    ts:dependsOn ts:F007 ;
+    ts:sourceLocator "P03; https://aclanthology.org/2022.lrec-1.176/" ;
+    ts:sourcePublication ts:P03 ;
+    ts:statementText "Для MUSS парафразы извлекаются из Common Crawl по векторному сходству предложений." .
+
+ts:F009 a ts:Statement ;
+    rdfs:label "MUSS: параметры"@ru ;
+    ts:dependsOn ts:F007 ;
+    ts:sourceLocator "P03; https://aclanthology.org/2022.lrec-1.176/" ;
+    ts:sourcePublication ts:P03 ;
+    ts:statementText "При генерации MUSS допускает управление длиной и лексической сложностью результата." .
+
+ts:F012 a ts:Finding ;
+    rdfs:label "MultiSim: перенос из русского"@ru ;
+    ts:dependsOn ts:F010,
+        ts:F011 ;
+    ts:sourceLocator "P04; https://aclanthology.org/2023.acl-long.269/" ;
+    ts:sourcePublication ts:P04 ;
+    ts:statementText "Авторы MultiSim отмечают хорошие результаты переноса из русского в малоресурсные языки без целевых обучающих примеров." .
+
+ts:F014 a ts:Statement ;
+    rdfs:label "Русский: параметры контроля"@ru ;
+    ts:dependsOn ts:F013 ;
+    ts:sourceLocator "P05; https://aclanthology.org/2023.bsnlp-1.9/" ;
+    ts:sourcePublication ts:P05 ;
+    ts:statementText "Токены задают длину, степень перефразирования, синтаксическую сложность и уровень CEFR." .
+
+ts:F015 a ts:Statement ;
+    rdfs:label "Русский: экспериментальные данные"@ru ;
+    ts:dependsOn ts:F013 ;
+    ts:sourceLocator "P05; https://aclanthology.org/2023.bsnlp-1.9/" ;
+    ts:sourcePublication ts:P05 ;
+    ts:statementText "Работа исследует различные архитектуры и доступные русскоязычные ресурсы парафразирования и упрощения." .
+
+ts:F017 a ts:Statement ;
+    rdfs:label "DRESS: функция вознаграждения"@ru ;
+    ts:dependsOn ts:F016 ;
+    ts:sourceLocator "P06; https://aclanthology.org/D17-1062/" ;
+    ts:sourcePublication ts:P06 ;
+    ts:statementText "Функция вознаграждения DRESS поощряет простоту, беглость и сохранение смысла исходного предложения." .
+
+ts:F019 a ts:Finding ;
+    rdfs:label "Yanamoto: уровень предложения"@ru ;
+    ts:dependsOn ts:F018 ;
+    ts:sourceLocator "P07; https://aclanthology.org/2022.aacl-short.49/" ;
+    ts:sourcePublication ts:P07 ;
+    ts:statementText "Эксперименты по английскому упрощению показывают, что RL-подход приближает сложность результата к сложности человеческих эталонов." .
+
+ts:F024 a ts:Finding ;
+    rdfs:label "Li et al.: результат PPO"@ru ;
+    ts:dependsOn ts:F020,
+        ts:F021,
+        ts:F022,
+        ts:F023 ;
+    ts:sourceLocator "P08; https://aclanthology.org/2025.naacl-long.21.pdf" ;
+    ts:sourcePublication ts:P08 ;
+    ts:statementText "В экспериментах Li et al. метод увеличивает частоту и разнообразие целевой CEFR-лексики более чем на 20% относительно базовых моделей, сохраняя высокое качество упрощения; авторы отмечают, что отдельного reward-компонента для adequacy в их методе нет." .
+
+ts:F031 a ts:Finding ;
+    rdfs:label "Mustakova и Sorokin: результаты DPO"@ru ;
+    ts:dependsOn ts:F025,
+        ts:F026,
+        ts:F027,
+        ts:F030 ;
+    ts:sourceLocator "P09; https://doi.org/10.1007/978-3-032-41546-2_4" ;
+    ts:sourcePublication ts:P09 ;
+    ts:statementText "Лучшая модель, обученная с DPO, достигает 87.15% точности попадания в целевой уровень, MAE 0.35 уровня CEFR и target-interval MAE 0.11; ручная оценка показывает соответствие целевому морфологическому и синтаксическому уровню у 75% проверенных упрощений." .
+
+ts:algorithm a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:approach a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:control a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:describes a owl:ObjectProperty ;
+    rdfs:domain ts:Publication ;
+    rdfs:range ts:Method .
+
+ts:language a owl:DatatypeProperty ;
+    rdfs:domain ts:Entity ;
+    rdfs:range xsd:string .
+
+ts:mode a owl:DatatypeProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range xsd:string .
+
+ts:sourceLocator a owl:DatatypeProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range xsd:string .
+
+ts:statementText a owl:DatatypeProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range xsd:string .
+
+ts:url a owl:DatatypeProperty ;
+    rdfs:domain ts:Publication ;
+    rdfs:range xsd:anyURI .
+
+ts:usesDataset a owl:ObjectProperty ;
+    rdfs:domain ts:Method ;
+    rdfs:range ts:Dataset .
+
+ts:year a owl:DatatypeProperty ;
+    rdfs:domain ts:Publication ;
+    rdfs:range xsd:integer .
+
+ts:F002 a ts:Statement ;
+    rdfs:label "MUSST: выбор предложений"@ru ;
+    ts:dependsOn ts:F001 ;
+    ts:sourceLocator "P01; https://aclanthology.org/I17-3007/" ;
+    ts:sourcePublication ts:P01 ;
+    ts:statementText "В MUSST предусмотрены отбор предложений для обработки и оценка уверенности при выборе результата." .
+
+ts:F005 a ts:Statement ;
+    rdfs:label "WikiLarge"@ru ;
+    ts:dependsOn ts:F004 ;
+    ts:sourceLocator "P02; https://aclanthology.org/2020.lrec-1.577/" ;
+    ts:sourcePublication ts:P02 ;
+    ts:statementText "Тестовая часть WikiLarge используется авторами ACCESS для оценки упрощения." .
+
+ts:F011 a ts:Statement ;
+    rdfs:label "MultiSim: многоязычное обучение"@ru ;
+    ts:dependsOn ts:F010 ;
+    ts:sourceLocator "P04; https://aclanthology.org/2023.acl-long.269/" ;
+    ts:sourcePublication ts:P04 ;
+    ts:statementText "Эксперименты с MultiSim и предварительно обученными многоязычными моделями показали преимущество многоязычного обучения в неанглоязычных условиях." .
+
+ts:F016 a ts:Statement ;
+    rdfs:label "DRESS: архитектура"@ru ;
+    ts:sourceLocator "P06; https://aclanthology.org/D17-1062/" ;
+    ts:sourcePublication ts:P06 ;
+    ts:statementText "DRESS сочетает encoder-decoder модель с deep reinforcement learning для генерации упрощённых предложений." .
+
+ts:F018 a ts:Statement ;
+    rdfs:label "Yanamoto: контроль целевой сложности"@ru ;
+    ts:sourceLocator "P07; https://aclanthology.org/2022.aacl-short.49/" ;
+    ts:sourcePublication ts:P07 ;
+    ts:statementText "Yanamoto et al. применяют deep RL, используя reward, рассчитанный по различию между сложностью сгенерированного предложения и целевой сложностью." .
+
+ts:F021 a ts:Statement ;
+    rdfs:label "Li et al.: состав reward"@ru ;
+    ts:dependsOn ts:F020,
+        ts:F022 ;
+    ts:sourceLocator "P08; https://aclanthology.org/2025.naacl-long.21.pdf" ;
+    ts:sourcePublication ts:P08 ;
+    ts:statementText "Reward в методе Li et al. объединяет token-level lexical constraint reward, поощряющий покрытие целевой CEFR-лексики, и sentence-level reward от CEFR-классификатора, обученного с pairwise ranking loss на экспертно размеченных предложениях." .
+
+ts:F023 a ts:Statement ;
+    rdfs:label "Li et al.: TurkCorpus для оценки"@ru ;
+    ts:dependsOn ts:F020 ;
+    ts:sourceLocator "P08; https://aclanthology.org/2025.naacl-long.21.pdf" ;
+    ts:sourcePublication ts:P08 ;
+    ts:statementText "Для оценки общего упрощения Li et al. используют тестовую часть TurkCorpus: 359 сложных предложений, для каждого приведено восемь человеческих упрощений; TurkCorpus не содержит разметки CEFR-уровней." .
+
+ts:F027 a ts:Statement ;
+    rdfs:label "Mustakova и Sorokin: оптимизация DPO"@ru ;
+    ts:dependsOn ts:F025,
+        ts:F026 ;
+    ts:sourceLocator "P09; https://doi.org/10.1007/978-3-032-41546-2_4" ;
+    ts:sourcePublication ts:P09 ;
+    ts:statementText "На этапе DPO модель напрямую оптимизируется на тройках prompt, chosen response и rejected response без отдельной reward-модели; авторы указывают beta=0.1 и learning rate 5e-6." .
+
+ts:F028 a ts:Statement ;
+    rdfs:label "Mustakova и Sorokin: учебные источники RuAdapt и RU-CEFR-Short"@ru ;
+    ts:sourceLocator "P09; https://doi.org/10.1007/978-3-032-41546-2_4" ;
+    ts:sourcePublication ts:P09 ;
+    ts:statementText "Для исходных учебных текстов по русскому как иностранному авторы используют RuAdapt и RU-CEFR-Short; из этой группы формируют 3760 сложных исходных текстов, включая тексты из энциклопедического подкорпуса RuAdapt и материалы уровней C1–C2 из RU-CEFR-Short." .
+
+ts:F029 a ts:Statement ;
+    rdfs:label "Mustakova и Sorokin: научные тексты Taiga"@ru ;
+    ts:sourceLocator "P09; https://doi.org/10.1007/978-3-032-41546-2_4" ;
+    ts:sourcePublication ts:P09 ;
+    ts:statementText "Для второй группы исходных текстов авторы используют readability subcorpus корпуса Taiga, основанный на научно-популярных текстах N+1; после разбиения на фрагменты длиной не менее 15 слов получают 34 793 фрагмента." .
+
+ts:d_cefr_sp a ts:Dataset ;
+    rdfs:label "CEFR-SP (public subset used by Li et al.)" ;
+    ts:language "en" .
+
+ts:d_evp a ts:Dataset ;
+    rdfs:label "English Vocabulary Profile (EVP)" ;
+    ts:language "en" .
+
+ts:d_multisim a ts:Dataset ;
+    rdfs:label "MultiSim" .
+
+ts:d_paraphrases a ts:Dataset ;
+    rdfs:label "MUSS mined paraphrases" .
+
+ts:d_ru_cefr_short a ts:Dataset ;
+    rdfs:label "RU-CEFR-Short" ;
+    ts:language "ru" .
+
+ts:d_ru_elo a ts:Dataset ;
+    rdfs:label "Russian L2 text complexity dataset with Elo-based ratings" ;
+    ts:language "ru" .
+
+ts:d_ruadapt a ts:Dataset ;
+    rdfs:label "RuAdapt" ;
+    ts:language "ru" .
+
+ts:d_rufola a ts:Dataset ;
+    rdfs:label "RuFoLa" ;
+    ts:language "ru" .
+
+ts:d_taiga_readability a ts:Dataset ;
+    rdfs:label "Taiga readability subcorpus (N+1 science texts)" ;
+    ts:language "ru" .
+
+ts:d_turkcorpus a ts:Dataset ;
+    rdfs:label "TurkCorpus test set" ;
+    ts:language "en" .
+
+ts:d_wiki a ts:Dataset ;
+    rdfs:label "WikiLarge" ;
+    ts:language "en" .
+
+ts:dependsOn a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range ts:Statement .
+
+ts:m_access a ts:Method ;
+    rdfs:label "ACCESS" ;
+    ts:approach "Seq2Seq" ;
+    ts:control "Length",
+        "Lexical complexity",
+        "Paraphrasing",
+        "Syntactic complexity" ;
+    ts:language "en" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_wiki .
+
+ts:m_dress a ts:Method ;
+    rdfs:label "DRESS" ;
+    ts:algorithm "REINFORCE" ;
+    ts:approach "RL" ;
+    ts:language "en" ;
+    ts:mode "General" .
+
+ts:m_li_ppo a ts:Method ;
+    rdfs:label "Li et al.: PPO" ;
+    ts:algorithm "PPO" ;
+    ts:approach "RL" ;
+    ts:control "CEFR",
+        "Lexical complexity" ;
+    ts:language "en" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_cefr_sp,
+        ts:d_evp,
+        ts:d_turkcorpus .
+
+ts:m_multisim a ts:Method ;
+    rdfs:label "MultiSim multilingual training" ;
+    ts:approach "Multilingual training" ;
+    ts:usesDataset ts:d_multisim .
+
+ts:m_musST a ts:Method ;
+    rdfs:label "MUSST" ;
+    ts:approach "Rule-based" ;
+    ts:language "en",
+        "es",
+        "it" ;
+    ts:mode "General" .
+
+ts:m_muss a ts:Method ;
+    rdfs:label "MUSS" ;
+    ts:approach "Unsupervised" ;
+    ts:control "Length",
+        "Lexical complexity" ;
+    ts:language "en",
+        "es",
+        "fr" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_paraphrases .
+
+ts:m_russian a ts:Method ;
+    rdfs:label "Dmitrieva: control tokens" ;
+    ts:approach "Control tokens" ;
+    ts:control "CEFR",
+        "Length",
+        "Paraphrasing",
+        "Syntactic complexity" ;
+    ts:language "ru" ;
+    ts:mode "Controlled" .
+
+ts:m_russian_dpo a ts:Method ;
+    rdfs:label "Mustakova & Sorokin: DPO" ;
+    ts:algorithm "DPO" ;
+    ts:approach "RL" ;
+    ts:control "CEFR" ;
+    ts:language "ru" ;
+    ts:mode "Controlled" ;
+    ts:usesDataset ts:d_ru_cefr_short,
+        ts:d_ru_elo,
+        ts:d_ruadapt,
+        ts:d_rufola,
+        ts:d_taiga_readability .
+
+ts:m_yanamoto_rl a ts:Method ;
+    rdfs:label "Yanamoto: deep RL" ;
+    ts:approach "RL" ;
+    ts:control "Target difficulty" ;
+    ts:language "en" ;
+    ts:mode "Controlled" .
+
+ts:sourcePublication a owl:ObjectProperty ;
+    rdfs:domain ts:Statement ;
+    rdfs:range ts:Publication .
+
+ts:F001 a ts:Statement ;
+    rdfs:label "MUSST: правила"@ru ;
+    ts:sourceLocator "P01; https://aclanthology.org/I17-3007/" ;
+    ts:sourcePublication ts:P01 ;
+    ts:statementText "MUSST выполняет синтаксическое упрощение предложений для английского, итальянского и испанского языков с помощью правил." .
+
+ts:F004 a ts:Statement ;
+    rdfs:label "ACCESS"@ru ;
+    ts:sourceLocator "P02; https://aclanthology.org/2020.lrec-1.577/" ;
+    ts:sourcePublication ts:P02 ;
+    ts:statementText "ACCESS управляет генерацией Seq2Seq по длине, степени перефразирования, лексической и синтаксической сложности." .
+
+ts:F007 a ts:Statement ;
+    rdfs:label "MUSS"@ru ;
+    ts:sourceLocator "P03; https://aclanthology.org/2022.lrec-1.176/" ;
+    ts:sourcePublication ts:P03 ;
+    ts:statementText "MUSS строит упрощение предложений без обязательной размеченной выборки упрощений, используя предварительное обучение и управляемую генерацию; подход оценивали на английском, французском и испанском." .
+
+ts:F010 a ts:Statement ;
+    rdfs:label "MultiSim"@ru ;
+    ts:sourceLocator "P04; https://aclanthology.org/2023.acl-long.269/" ;
+    ts:sourcePublication ts:P04 ;
+    ts:statementText "MultiSim объединяет 27 ресурсов на 12 языках и свыше 1.7 млн пар сложных и упрощённых предложений." .
+
+ts:F013 a ts:Statement ;
+    rdfs:label "Русское упрощение с токенами"@ru ;
+    ts:sourceLocator "P05; https://aclanthology.org/2023.bsnlp-1.9/" ;
+    ts:sourcePublication ts:P05 ;
+    ts:statementText "В исследовании русского языка изучается управление упрощением с помощью специальных токенов." .
+
+ts:F022 a ts:Statement ;
+    rdfs:label "Li et al.: CEFR-SP и English Vocabulary Profile"@ru ;
+    ts:dependsOn ts:F020 ;
+    ts:sourceLocator "P08; https://aclanthology.org/2025.naacl-long.21.pdf" ;
+    ts:sourcePublication ts:P08 ;
+    ts:statementText "Для sentence-level CEFR reward авторы используют публичную часть CEFR-SP: около 10 тыс. экспертно размеченных предложений (исходный корпус содержит около 17 тыс.); для lexical reward используются списки слов и фраз English Vocabulary Profile, сгруппированные по уровням CEFR." .
+
+ts:F026 a ts:Statement ;
+    rdfs:label "Mustakova и Sorokin: построение preference pairs"@ru ;
+    ts:dependsOn ts:F025,
+        ts:F030 ;
+    ts:sourceLocator "P09; https://doi.org/10.1007/978-3-032-41546-2_4" ;
+    ts:sourcePublication ts:P09 ;
+    ts:statementText "Для DPO авторы автоматически формируют пары chosen/rejected: генерируют до семи кандидатов на исходный текст и целевой уровень, затем выбирают предпочтительный и менее подходящий варианты по оценкам регрессора сложности. human evaluation проводится отдельно после обучения." .
+
+ts:F030 a ts:Statement ;
+    rdfs:label "Mustakova и Sorokin: модель оценки сложности"@ru ;
+    ts:dependsOn ts:F028,
+        ts:F029 ;
+    ts:sourceLocator "P09; https://doi.org/10.1007/978-3-032-41546-2_4" ;
+    ts:sourcePublication ts:P09 ;
+    ts:statementText "Для оценки сложности авторы дообучают ruRoBERTa-large как регрессионную модель на 1101 тексте, сформированном из RuFoLa и дополнительного набора на основе Elo-оценок; целевые оценки для обучения получены с помощью Textometr. Регрессор используется для построения preference pairs и анализа результатов." .
+
+ts:P06 a ts:Publication ;
+    rdfs:label "Sentence Simplification with Deep Reinforcement Learning" ;
+    ts:describes ts:m_dress ;
+    ts:url "https://aclanthology.org/D17-1062/"^^xsd:anyURI ;
+    ts:year 2017 .
+
+ts:P07 a ts:Publication ;
+    rdfs:label "Controllable Text Simplification with Deep Reinforcement Learning" ;
+    ts:describes ts:m_yanamoto_rl ;
+    ts:url "https://aclanthology.org/2022.aacl-short.49/"^^xsd:anyURI ;
+    ts:year 2022 .
+
+ts:F025 a ts:Statement ;
+    rdfs:label "Mustakova и Sorokin: DPO для русского"@ru ;
+    ts:sourceLocator "P09; https://doi.org/10.1007/978-3-032-41546-2_4" ;
+    ts:sourcePublication ts:P09 ;
+    ts:statementText "Mustakova и Sorokin исследуют controlled text simplification русских текстов для уровней A1, A2 и B1; дообучают YandexGPT-5-Lite-8B-Instruct с LoRA, сравнивая Rejection Sampling и Direct Preference Optimization (DPO)." .
+
+ts:P01 a ts:Publication ;
+    rdfs:label "MUSST: A Multilingual Syntactic Simplification Tool" ;
+    ts:describes ts:m_musST ;
+    ts:url "https://aclanthology.org/I17-3007/"^^xsd:anyURI ;
+    ts:year 2017 .
+
+ts:P02 a ts:Publication ;
+    rdfs:label "Controllable Sentence Simplification" ;
+    ts:describes ts:m_access ;
+    ts:url "https://aclanthology.org/2020.lrec-1.577/"^^xsd:anyURI ;
+    ts:year 2020 .
+
+ts:P03 a ts:Publication ;
+    rdfs:label "MUSS: Multilingual Unsupervised Sentence Simplification by Mining Paraphrases" ;
+    ts:describes ts:m_muss ;
+    ts:url "https://aclanthology.org/2022.lrec-1.176/"^^xsd:anyURI ;
+    ts:year 2022 .
+
+ts:P04 a ts:Publication ;
+    rdfs:label "Revisiting non-English Text Simplification: A Unified Multilingual Benchmark" ;
+    ts:describes ts:m_multisim ;
+    ts:url "https://aclanthology.org/2023.acl-long.269/"^^xsd:anyURI ;
+    ts:year 2023 .
+
+ts:P05 a ts:Publication ;
+    rdfs:label "Automatic Text Simplification of Russian Texts Using Control Tokens" ;
+    ts:describes ts:m_russian ;
+    ts:url "https://aclanthology.org/2023.bsnlp-1.9/"^^xsd:anyURI ;
+    ts:year 2023 .
+
+ts:F020 a ts:Statement ;
+    rdfs:label "Li et al.: контролируемое упрощение с PPO"@ru ;
+    ts:sourceLocator "P08; https://aclanthology.org/2025.naacl-long.21.pdf" ;
+    ts:sourcePublication ts:P08 ;
+    ts:statementText "Li et al. формулируют контролируемое упрощение английских предложений для изучающих язык как задачу reinforcement learning и обновляют policy model с помощью Proximal Policy Optimization (PPO); для RL-обучения параллельный корпус не требуется." .
+
+ts:Entity a owl:Class .
+
+ts:P08 a ts:Publication ;
+    rdfs:label "Aligning Sentence Simplification with ESL Learner’s Proficiency for Language Acquisition" ;
+    ts:describes ts:m_li_ppo ;
+    ts:url "https://aclanthology.org/2025.naacl-long.21/"^^xsd:anyURI ;
+    ts:year 2025 .
+
+ts:Finding a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ts:dependsOn ;
+            owl:someValuesFrom ts:Statement ],
+        ts:Statement .
+
+ts:P09 a ts:Publication ;
+    rdfs:label "CEFR-Oriented Russian Text Simplification Using Reinforcement Learning" ;
+    ts:describes ts:m_russian_dpo ;
+    ts:url "https://doi.org/10.1007/978-3-032-41546-2_4"^^xsd:anyURI ;
+    ts:year 2026 .
+
+ts:Dataset a owl:Class ;
+    rdfs:subClassOf ts:Entity .
+
+ts:Publication a owl:Class ;
+    rdfs:subClassOf ts:Entity .
+
+ts:Method a owl:Class ;
+    rdfs:subClassOf ts:Entity .
+
+ts:Statement a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ts:sourcePublication ;
+            owl:someValuesFrom ts:Publication ],
+        ts:Entity .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ts:Publication ts:Method ts:Dataset ts:Statement ) .
+
