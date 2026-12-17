@@ -1,0 +1,4 @@
+rdflib>=7,<8
+openai>=1.50,<3
+mcp>=1.12,<2
+requests>=2.31,<3
