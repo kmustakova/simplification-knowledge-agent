@@ -6,9 +6,9 @@ import os
 
 def openai_llm(messages, tools):
     from openai import OpenAI
-    base_url = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
-    client = OpenAI(api_key=os.getenv("LLM_API_KEY", "ollama"), base_url=base_url, timeout=90, max_retries=5)
-    result = client.chat.completions.create(model=os.getenv("LLM_MODEL", "qwen2.5:7b"), messages=messages, tools=tools)
+    base_url = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
+    client = OpenAI(api_key=os.environ["LLM_API_KEY"], base_url=base_url, timeout=90, max_retries=5)
+    result = client.chat.completions.create(model=os.getenv("LLM_MODEL", "openai/gpt-oss-20b"), messages=messages, tools=tools)
     return result.choices[0].message.model_dump(exclude_none=True)
 
 
